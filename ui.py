@@ -46,6 +46,14 @@ def apply_styles():
         padding: 1.25rem 1.7rem 1.5rem;
     }
 
+    /* HIDE DEFAULT HORIZONTAL DIVIDERS */
+
+    hr {
+        display: none !important;
+        border: none !important;
+        height: 0 !important;
+    }
+
     /* MAIN PAGE TEXT */
 
     [data-testid="stMain"] p,
@@ -67,7 +75,7 @@ def apply_styles():
     [data-testid="stMain"] h1,
     [data-testid="stMain"] h2,
     [data-testid="stMain"] h3 {
-        font-weight: 800 !important;
+        font-weight: 650 !important;
     }
 
     /* METRICS */
@@ -76,14 +84,14 @@ def apply_styles():
     [data-testid="stMetricLabel"] * {
         color: #000000 !important;
         font-size: 17px !important;
-        font-weight: 800 !important;
+        font-weight: 600 !important;
     }
 
     [data-testid="stMetricValue"],
     [data-testid="stMetricValue"] * {
         color: #000000 !important;
         font-size: 38px !important;
-        font-weight: 900 !important;
+        font-weight: 750 !important;
         line-height: 1.2 !important;
     }
 
@@ -91,7 +99,7 @@ def apply_styles():
     [data-testid="stMetricDelta"] * {
         color: #000000 !important;
         font-size: 14px !important;
-        font-weight: 650 !important;
+        font-weight: 500 !important;
     }
 
     /* SIDEBAR */
@@ -132,7 +140,7 @@ def apply_styles():
         border: 1px solid #655486 !important;
         border-radius: 8px !important;
         font-size: 15px !important;
-        font-weight: 800 !important;
+        font-weight: 600 !important;
         min-height: 39px;
     }
 
@@ -150,7 +158,7 @@ def apply_styles():
         color: #000000 !important;
         -webkit-text-fill-color: #000000 !important;
         font-size: 15px !important;
-        font-weight: 700 !important;
+        font-weight: 500 !important;
         border: 1px solid #A99DA3 !important;
         border-radius: 8px !important;
     }
@@ -185,7 +193,7 @@ def apply_styles():
         -webkit-text-fill-color: #FFFFFF !important;
         font-family: Arial, sans-serif !important;
         font-size: 16px !important;
-        font-weight: 800 !important;
+        font-weight: 600 !important;
         opacity: 1 !important;
         visibility: visible !important;
         caret-color: #FFFFFF !important;
@@ -255,7 +263,7 @@ def apply_styles():
 
     [data-baseweb="select"] * {
         color: #000000 !important;
-        font-weight: 600 !important;
+        font-weight: 500 !important;
     }
 
     [role="listbox"] {
@@ -324,22 +332,13 @@ def apply_styles():
         fill: #000000 !important;
     }
 
-    /* ALERTS - KEEP MAROON BACKGROUND, WHITE FONT */
+    /* ALERTS */
 
     [data-testid="stAlert"] * {
         color: #FFFFFF !important;
         -webkit-text-fill-color: #FFFFFF !important;
-        font-weight: 700 !important;
+        font-weight: 600 !important;
         opacity: 1 !important;
-    }
-
-    /* DIVIDERS */
-
-    hr {
-        border: none !important;
-        border-top: 2px solid #A99DA3 !important;
-        margin-top: 0.8rem !important;
-        margin-bottom: 0.8rem !important;
     }
 
     /* PROGRESS BAR */
@@ -354,7 +353,7 @@ def apply_styles():
         background-color: transparent !important;
     }
 
-    /* FINAL DATE TEXT OVERRIDE */
+    /* DATE TEXT OVERRIDE */
 
     [data-testid="stDateInput"] input,
     [data-testid="stDateInput"] input[type="text"],
@@ -364,7 +363,37 @@ def apply_styles():
         color: #FFFFFF !important;
         -webkit-text-fill-color: #FFFFFF !important;
         opacity: 1 !important;
-        font-weight: 800 !important;
+        font-weight: 600 !important;
+    }
+
+    /* MOBILE RESPONSIVE STYLES */
+
+    @media screen and (max-width: 768px) {
+
+        [data-testid="stMain"] .block-container {
+            padding: 1rem 0.8rem 1.2rem !important;
+        }
+
+        [data-testid="stMetricValue"],
+        [data-testid="stMetricValue"] * {
+            font-size: 29px !important;
+        }
+
+        [data-testid="stMetricLabel"],
+        [data-testid="stMetricLabel"] * {
+            font-size: 14px !important;
+        }
+
+        [data-testid="stPlotlyChart"] {
+            width: 100% !important;
+            max-width: 100% !important;
+        }
+
+        .stButton > button,
+        .stFormSubmitButton > button {
+            width: 100%;
+            min-height: 44px;
+        }
     }
 
     </style>
@@ -377,7 +406,7 @@ def apply_styles():
 
 def render_header():
 
-    with st.container(border=True):
+    with st.container():
 
         left, right = st.columns([2, 1])
 
@@ -395,16 +424,8 @@ def render_header():
 def page_intro(eyebrow, title, subtitle):
 
     st.caption(eyebrow.upper())
-
     st.title(title)
-
     st.write(subtitle)
-
-    st.markdown(
-        "<hr style='border:0;border-top:2px solid #A99DA3;"
-        "margin:10px 0 16px 0;'>",
-        unsafe_allow_html=True
-    )
 
 
 # =========================================================
@@ -420,8 +441,8 @@ def metric_card(label, value, accent="Overview"):
             <div style="
                 color:#000000;
                 font-size:17px;
-                font-weight:900;
-                letter-spacing:0.8px;
+                font-weight:600;
+                letter-spacing:0.4px;
                 margin-bottom:10px;
             ">
                 {label.upper()}
@@ -430,7 +451,7 @@ def metric_card(label, value, accent="Overview"):
             <div style="
                 color:#000000;
                 font-size:42px;
-                font-weight:900;
+                font-weight:750;
                 line-height:1.2;
                 margin-bottom:8px;
             ">
@@ -440,13 +461,33 @@ def metric_card(label, value, accent="Overview"):
             <div style="
                 color:#000000;
                 font-size:14px;
-                font-weight:650;
+                font-weight:500;
             ">
                 {accent}
             </div>
             """,
             unsafe_allow_html=True
         )
+
+
+# =========================================================
+# METRIC SEPARATOR
+# Call this immediately after the metric cards.
+# =========================================================
+
+def metric_separator():
+
+    st.markdown(
+        """
+        <div style="
+            width:100%;
+            height:1px;
+            background-color:#A99DA3;
+            margin:22px 0 24px 0;
+        "></div>
+        """,
+        unsafe_allow_html=True
+    )
 
 
 # =========================================================
@@ -460,12 +501,6 @@ def panel_heading(title, subtitle=""):
     if subtitle:
         st.caption(subtitle)
 
-    st.markdown(
-        "<hr style='border:0;border-top:2px solid #A99DA3;"
-        "margin:5px 0 12px 0;'>",
-        unsafe_allow_html=True
-    )
-
 
 # =========================================================
 # INSIGHT CARD
@@ -477,13 +512,27 @@ def insight_card(label, value, note=""):
 
         st.markdown(
             f"""
-            <div style="color:#000000;font-size:16px;font-weight:800;">
+            <div style="
+                color:#000000;
+                font-size:16px;
+                font-weight:600;
+            ">
                 {label}
             </div>
-            <div style="color:#000000;font-size:27px;font-weight:900;">
+
+            <div style="
+                color:#000000;
+                font-size:27px;
+                font-weight:750;
+            ">
                 {value}
             </div>
-            <div style="color:#000000;font-size:14px;font-weight:600;">
+
+            <div style="
+                color:#000000;
+                font-size:14px;
+                font-weight:500;
+            ">
                 {note}
             </div>
             """,
@@ -496,8 +545,6 @@ def insight_card(label, value, note=""):
 # =========================================================
 
 def footer(text=""):
-
-    st.divider()
 
     st.caption(
         text if text else
