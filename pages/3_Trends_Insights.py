@@ -57,9 +57,6 @@ else:
 
         total_reports = len(df)
         months_recorded = len(monthly)
-        monthly_average = round(
-            total_reports / months_recorded, 1
-        )
 
         peak_row = monthly.loc[
             monthly["Reports"].idxmax()
@@ -90,51 +87,10 @@ else:
 
         with m3:
             ui.metric_card(
-                "Monthly Average",
-                monthly_average,
-                "Reports per recorded month"
+                "Highest Reports",
+                peak_count,
+                f"Recorded in {peak_month}"
             )
-
-        # --------------------------------------------------
-        # PEAK MONTH
-        # --------------------------------------------------
-
-        with st.container(border=True):
-
-            st.markdown("### Peak Reporting Month")
-
-
-            peak_col1, peak_col2 = st.columns(2)
-
-            with peak_col1:
-                st.markdown(
-                    f"""
-                    <div style="
-                        color: #000000;
-                        font-size: 28px;
-                        font-weight: 900;
-                        padding: 8px 0;
-                    ">
-                        {peak_month}
-                    </div>
-                    """,
-                    unsafe_allow_html=True
-                )
-
-            with peak_col2:
-                st.markdown(
-                    f"""
-                    <div style="
-                        color: #000000;
-                        font-size: 28px;
-                        font-weight: 900;
-                        padding: 8px 0;
-                    ">
-                        {peak_count} reports
-                    </div>
-                    """,
-                    unsafe_allow_html=True
-                )
 
         # --------------------------------------------------
         # MONTHLY CHARTS
@@ -259,6 +215,7 @@ else:
             )
 
         if months_recorded == 1:
+
             st.caption(
                 "More months of reports are needed for meaningful "
                 "month-to-month comparisons."
